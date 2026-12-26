@@ -4,8 +4,8 @@
     const reactions=[...(page.interactions||[])];
     if(page===window.kilnPages['742:7097']){
       for(const [node,target,bounds] of [
-        ['742:7221','742:10192',[1070,550,370,387]],
-        ['742:7224','742:10697',[1480,550,320,385]],
+        ['742:7221','1274:29959',[828,521,473,372]],
+        ['742:7224','742:10697',[1368,491,345,415]],
         ['742:7227','742:4862',[1705,952,190,79]]
       ]){
         const cx=bounds[0]+bounds[2]/2,cy=bounds[1]+bounds[3]/2;
@@ -15,15 +15,16 @@
     }
     for(const [node,trigger,actions,bounds] of reactions){
       if(!trigger||!bounds||!actions.length)continue;
-      if(!byNode.has(node))byNode.set(node,{bounds,events:[]});
+      if(!byNode.has(node))byNode.set(node,{node,bounds,events:[]});
       byNode.get(node).events.push({trigger,actions});
     }
     const regions=[...byNode.values()].sort((a,b)=>b.bounds[2]*b.bounds[3]-a.bounds[2]*a.bounds[3]);
-    for(const {bounds,events} of regions){
+    for(const {node,bounds,events} of regions){
       const [x,y,w,h]=bounds;
       if(w<=0||h<=0)continue;
       const button=document.createElement('button');
       button.type='button';button.className='hotspot';
+      button.setAttribute('data-prototype-node',node);
       const target=events[0].actions[0]?.destinationId;
       button.setAttribute('aria-label',window.kilnPages[target]?.name||'查看详情');
       Object.assign(button.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});

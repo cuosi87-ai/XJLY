@@ -6,6 +6,9 @@
 <script src="assets/tailwind.js"></script>
 <link rel="stylesheet" href="reference/fonts.css">
 <link rel="stylesheet" href="reference/design.css">
+<link rel="stylesheet" href="yuezhou-hover.css">
+<link rel="stylesheet" href="site-polish.css">
+<link rel="stylesheet" href="artifact-lightbox.css">
 <style>
 @font-face{font-family:"Ma Shan Zheng:Regular";src:url(assets/ma-shan-zheng.ttf)}
 @font-face{font-family:"Marck Script:Regular";src:url(assets/marck-script.ttf)}
@@ -42,6 +45,13 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e8e4d7}
 <script src="prototype.js"></script>
 <script src="kilns.js"></script>
 <script src="kiln-navigation.js"></script>
+<script src="yuezhou-hover.js"></script>
+<script src="yuezhou-motion.js"></script>
+<script src="object-autoplay.js"></script>
+<script src="site-polish.js"></script>
+<script src="artifact-lightbox.js"></script>
+<script src="book-seam.js"></script>
+<script src="saggar.js"></script>
 <script src="directory-search.js"></script>
 <script>
 const pages = window.kilnPages || {};
@@ -65,11 +75,14 @@ function fit(){
 function render(){
   let requested='';
   try{requested=decodeURIComponent(location.hash.slice(1)).replace('-',':');}catch{}
+  if(requested==='742:2735')requested='742:4862';
+  if(requested==='742:12192')requested='1284:65';
   const id=pages[requested]?requested:(pages['742:591']?'742:591':entry);
   active=pages[id];
   if(!active){status.textContent='岳州窑画板未加载。';return;}
   status.textContent='';
   document.title=active.name+' · 湘江流域陶瓷文化可视化';
+  const objectTransition=window.prepareObjectTransition?.(id,stage);
   stage.style.width=active.width+'px';
   stage.style.height=active.height+'px';
   stage.innerHTML=active.html;
@@ -82,13 +95,15 @@ function render(){
   fit();
   const transition=window.pendingPrototypeTransition;
   window.pendingPrototypeTransition=null;
-  if(transition&&stage.firstElementChild&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+  if(!objectTransition&&transition&&stage.firstElementChild&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
     const move=transition.type==='MOVE_IN';
     const keyframes=move?[{translate:'-8% 0',opacity:.5},{translate:'0 0',opacity:1}]:[{opacity:.35},{opacity:1}];
     stage.firstElementChild.animate(keyframes,{duration:(transition.duration||.3)*1000,easing:'ease-out'});
   }
 
   window.setupKilnNavigation?.(id,stage);
+  stage.dataset.pageId=id;
+  objectTransition?.();
 }
 window.addEventListener('resize',fit);
 window.addEventListener('hashchange',render);
