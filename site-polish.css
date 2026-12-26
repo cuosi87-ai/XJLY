@@ -92,3 +92,18 @@
       50% { transform: translate(-120px, 20px) scale(1.12, 1.19) skewY(-.35deg); }
   }
 }
+#stage .yuezhou-kiln-label {
+  width: max-content;
+  white-space: nowrap;
+  word-break: keep-all;
+  line-height: 1.2;
+}
+#stage [data-yuezhou-separator] {
+  left: 565px;
+  width: max-content;
+  white-space: nowrap;
+}
+#stage [data-yuezhou-english] {
+  left: 602px;
+  white-space: nowrap;
+}

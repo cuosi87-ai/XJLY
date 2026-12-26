@@ -11,6 +11,7 @@
       if (!hasLabel) {
         const label = document.createElement('p');
         label.textContent = '· 岳州窑';
+        label.className = 'yuezhou-kiln-label';
         Object.assign(label.style, {position:'absolute',left:'349px',top:'88px',margin:0,
           fontFamily:'"Ma Shan Zheng:Regular"',fontSize:'46.996px',lineHeight:'normal',color:'#606a51'});
         stage.append(label);
